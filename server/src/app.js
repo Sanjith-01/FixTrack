@@ -13,15 +13,25 @@ app.set('trust proxy', 1);
 
 app.use(helmet());
 
+const normalizeOrigin = (value) => {
+  const cleaned = value.trim().replace(/^['"]|['"]$/g, '');
+  if (!cleaned) return '';
+  try {
+    return new URL(cleaned).origin;
+  } catch {
+    return cleaned.replace(/\/+$/, '');
+  }
+};
+
 const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5500')
   .split(',')
-  .map((origin) => origin.trim())
+  .map(normalizeOrigin)
   .filter(Boolean);
 
 app.use(
   cors({
     origin: (origin, callback) => {
-      if (!origin || allowedOrigins.includes(origin)) {
+      if (!origin || allowedOrigins.includes(normalizeOrigin(origin))) {
         return callback(null, true);
       }
       return callback(new AppError('Origin not allowed by CORS', 403));
