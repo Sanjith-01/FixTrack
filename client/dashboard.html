@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop Owner Dashboard — FixTrack</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <div class="dashboard-brand">
+        <a href="index.html" class="brand">
+          <span class="brand-mark">FT</span>
+        </a>
+        <span id="header-shop-name" style="font-size: 16px; font-weight: 700; color: var(--heading);">Loading shop...</span>
+        <span id="header-shop-category" class="category-pill">SHOP</span>
+      </div>
+
+      <div class="nav-actions">
+        <button id="open-create-modal-btn" type="button" class="btn btn-primary btn-sm">+ New Job Card</button>
+        <button id="logout-btn" type="button" class="btn btn-secondary btn-sm">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container dashboard-main">
+    <section class="kpi-grid" aria-label="Shop summary">
+      <button type="button" class="card kpi-card active-filter" data-kpi-status="ALL">
+        <div class="kpi-top">
+          <span>Active Jobs</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></svg>
+        </div>
+        <div id="kpi-active" class="kpi-value">00</div>
+        <div class="kpi-sub">Across all open stages</div>
+      </button>
+
+      <button type="button" class="card kpi-card" data-kpi-status="QUOTE_SENT">
+        <div class="kpi-top">
+          <span>Waiting for Quote</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /></svg>
+        </div>
+        <div id="kpi-waiting" class="kpi-value kpi-value-amber">00</div>
+        <div class="kpi-sub">Pending customer sign-off</div>
+      </button>
+
+      <button type="button" class="card kpi-card" data-kpi-status="READY">
+        <div class="kpi-top">
+          <span>Ready for Pickup</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></svg>
+        </div>
+        <div id="kpi-ready" class="kpi-value kpi-value-green">00</div>
+        <div class="kpi-sub">4-digit OTP active</div>
+      </button>
+
+      <button type="button" class="card kpi-card" data-kpi-status="DELIVERED">
+        <div class="kpi-top">
+          <span>Completed Revenue</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2" /><line x1="2" y1="10" x2="22" y2="10" /></svg>
+        </div>
+        <div id="kpi-revenue" class="kpi-value">₹0.00</div>
+        <div class="kpi-sub">From approved paise totals</div>
+      </button>
+    </section>
+
+    <section class="toolbar">
+      <div class="search-wrap">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
+        <input
+          id="search-input"
+          type="search"
+          class="form-input"
+          placeholder="Search customer, phone, item, or FT-XXXX..."
+          aria-label="Search job cards"
+        />
+      </div>
+
+      <div id="filter-pills" class="filter-pills" role="tablist">
+        <button type="button" class="filter-pill active" data-status="ALL">All <span class="pill-count" data-count-for="ALL">0</span></button>
+        <button type="button" class="filter-pill" data-status="RECEIVED">Received <span class="pill-count" data-count-for="RECEIVED">0</span></button>
+        <button type="button" class="filter-pill" data-status="DIAGNOSING">Diagnosing <span class="pill-count" data-count-for="DIAGNOSING">0</span></button>
+        <button type="button" class="filter-pill" data-status="QUOTE_SENT">Quote Sent <span class="pill-count" data-count-for="QUOTE_SENT">0</span></button>
+        <button type="button" class="filter-pill" data-status="APPROVED">Approved <span class="pill-count" data-count-for="APPROVED">0</span></button>
+        <button type="button" class="filter-pill" data-status="IN_PROGRESS">In Progress <span class="pill-count" data-count-for="IN_PROGRESS">0</span></button>
+        <button type="button" class="filter-pill" data-status="READY">Ready <span class="pill-count" data-count-for="READY">0</span></button>
+        <button type="button" class="filter-pill" data-status="DELIVERED">Delivered <span class="pill-count" data-count-for="DELIVERED">0</span></button>
+        <button type="button" class="filter-pill" data-status="REJECTED">Rejected <span class="pill-count" data-count-for="REJECTED">0</span></button>
+        <button type="button" class="filter-pill" data-status="CANCELLED">Cancelled <span class="pill-count" data-count-for="CANCELLED">0</span></button>
+      </div>
+    </section>
+
+    <section id="jobs-grid" class="jobs-grid"></section>
+  </main>
+
+  <div id="create-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="create-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="create-modal-title" class="modal-title">New Job Card</h2>
+        <button id="close-create-modal-btn" type="button" class="btn-text">Close</button>
+      </div>
+
+      <div id="create-job-error" class="alert-banner alert-error hidden" role="alert" style="margin-bottom: 12px;"></div>
+
+      <div id="created-link-banner" class="alert-banner alert-success hidden" style="margin-bottom: 14px;">
+        <div style="margin-bottom: 8px; font-weight: 600;">Job card created. Share this tracking link:</div>
+        <div style="display: flex; gap: 8px; align-items: center;">
+          <input id="created-link-input" type="text" class="form-input mono" readonly />
+          <button id="copy-created-link-btn" type="button" class="btn btn-primary btn-sm">Copy</button>
+        </div>
+      </div>
+
+      <form id="create-job-form" class="auth-form">
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="job-customer-name" class="form-label">Customer Name</label>
+            <input id="job-customer-name" type="text" class="form-input" placeholder="Rohan Sharma" required />
+          </div>
+          <div class="form-group">
+            <label for="job-customer-phone" class="form-label">Phone</label>
+            <input id="job-customer-phone" type="tel" class="form-input" placeholder="+91 98111 22334" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="job-item-title" class="form-label">Item</label>
+          <input id="job-item-title" type="text" class="form-input" placeholder="MacBook Pro 14 M2" required />
+        </div>
+
+        <div class="form-group">
+          <label for="job-issue-desc" class="form-label">Issue Description</label>
+          <textarea id="job-issue-desc" rows="4" class="form-textarea" placeholder="Describe the fault or requested work" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="job-est-ready" class="form-label">Estimated Ready Date (Optional)</label>
+          <input id="job-est-ready" type="date" class="form-input" />
+        </div>
+
+        <div class="modal-footer">
+          <button id="cancel-create-btn" type="button" class="btn btn-secondary">Cancel</button>
+          <button id="submit-create-btn" type="submit" class="btn btn-primary">Create Job Card</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>

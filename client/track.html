@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FixTrack Live — Customer Job Tracking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">FT</span>
+        <span>FixTrack Live</span>
+      </a>
+      <div class="nav-actions">
+        <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--text-secondary);">
+          <span class="dot-sm dot-green"></span>
+          <span>Private Customer Link &middot; No Login Required</span>
+        </span>
+        <button id="refresh-track-btn" type="button" class="btn-text">Refresh</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container track-main">
+    <div id="track-loading" class="track-column">
+      <div class="card track-card form-helper">Loading live job status...</div>
+    </div>
+
+    <div id="track-invalid" class="track-column hidden">
+      <div class="card track-card">
+        <h1 class="serif" style="font-size: 22px; color: var(--heading); margin-bottom: 8px;">Tracking link not found</h1>
+        <p class="form-helper" style="margin-bottom: 16px;">This tracking link isn&rsquo;t valid or may have been typed incorrectly.</p>
+        <a href="index.html#quick-track" class="btn btn-secondary btn-sm">Back to Quick-Track</a>
+      </div>
+    </div>
+
+    <div id="track-content" class="track-column hidden">
+      <section class="card track-card">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap;">
+          <div>
+            <div id="track-job-number" class="mono form-helper" style="font-size: 12.5px;">JOB #FT-0000</div>
+            <h1 id="track-item-title" class="serif" style="font-size: 26px; font-weight: 500; color: var(--heading); margin-top: 4px;">Item Title</h1>
+          </div>
+          <span id="track-status-badge"></span>
+        </div>
+
+        <div id="track-issue-desc" class="form-helper" style="margin-top: 10px;"></div>
+
+        <div class="track-meta-grid">
+          <div>
+            <div class="form-helper" style="font-size: 12px;">Shop</div>
+            <div id="track-shop-name" style="font-size: 13.5px; font-weight: 600; color: var(--heading); margin-top: 2px;">Shop Name</div>
+          </div>
+          <div>
+            <div class="form-helper" style="font-size: 12px;">Shop Contact &amp; Address</div>
+            <div id="track-shop-contact" style="font-size: 13px; color: var(--heading); margin-top: 2px;"></div>
+          </div>
+          <div>
+            <div class="form-helper" style="font-size: 12px;">Estimated Ready</div>
+            <div id="track-est-ready" class="mono" style="font-size: 13px; color: var(--heading); margin-top: 2px;">Not set</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="otp-banner" class="otp-banner hidden">
+        <div>
+          <div style="font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent);">Ready for Pickup</div>
+          <h2 class="serif" style="font-size: 22px; color: var(--heading); margin-top: 2px;">Your 4-Digit Pickup OTP</h2>
+          <p class="form-helper" style="margin-top: 4px;">Share this OTP at the shop counter to confirm pickup.</p>
+        </div>
+        <div id="track-otp-digits" class="otp-display-lg">0000</div>
+      </section>
+
+      <section id="quote-approval-card" class="card track-card hidden">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap;">
+          <div>
+            <h2 class="serif" style="font-size: 24px; font-weight: 500; color: var(--heading);">Itemized Repair Quote</h2>
+            <p class="form-helper">Review parts and labour before work begins.</p>
+          </div>
+          <span id="active-quote-version" class="badge badge-quote">Quote v1 &middot; Pending</span>
+        </div>
+
+        <div class="track-quote-box">
+          <table class="quote-lines-table">
+            <tbody id="active-quote-items"></tbody>
+          </table>
+          <div class="track-quote-total">
+            <span>Total Approved Amount</span>
+            <span id="active-quote-total" class="mono">₹0.00</span>
+          </div>
+        </div>
+
+        <div id="quote-decision-error" class="alert-banner alert-error hidden" style="margin-bottom: 12px;"></div>
+
+        <div class="form-group">
+          <label for="customer-note-input" class="form-label">Optional Note for Shop</label>
+          <input id="customer-note-input" type="text" class="form-input" placeholder="e.g. Please proceed if ready before Saturday evening." />
+        </div>
+
+        <div class="track-quote-footer">
+          <div id="quote-history-inline"></div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-left: auto;">
+            <button id="reject-quote-btn" type="button" class="btn btn-danger-soft">Reject Quote</button>
+            <button id="approve-quote-btn" type="button" class="btn btn-primary">Approve &amp; Start Work</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="quote-history-section" class="card track-card hidden">
+        <details>
+          <summary style="cursor: pointer; font-size: 13.5px; font-weight: 600; color: var(--heading);">
+            View Quote History (<span id="quote-history-count">0</span>)
+          </summary>
+          <div id="track-quote-history" style="display: flex; flex-direction: column; gap: 10px; margin-top: 12px;"></div>
+        </details>
+      </section>
+
+      <section class="card track-card">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px;">
+          <h2 class="serif" style="font-size: 22px; font-weight: 500; color: var(--heading);">Live Audit Timeline</h2>
+          <button id="public-receipt-btn" type="button" class="btn btn-secondary btn-sm hidden">Download PDF Receipt</button>
+        </div>
+        <div id="track-timeline" class="timeline-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="js/track.js"></script>
+</body>
+</html>

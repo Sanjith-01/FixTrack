@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop Authentication — FixTrack</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <main class="auth-page">
+    <div class="auth-brand-top">
+      <a href="index.html" class="brand" style="justify-content: center; margin-bottom: 8px;">
+        <span class="brand-mark">FT</span>
+        <span>FixTrack</span>
+      </a>
+      <p class="form-helper">Shop Owner Portal &mdash; manage job cards, quotes, and OTP handovers.</p>
+    </div>
+
+    <section class="card auth-card">
+      <div id="auth-tabs" class="auth-tabs" role="tablist">
+        <button id="tab-login" type="button" class="auth-tab active" role="tab" aria-selected="true">Sign In</button>
+        <button id="tab-register" type="button" class="auth-tab" role="tab" aria-selected="false">Register Shop</button>
+      </div>
+
+      <div id="auth-error" class="alert-banner alert-error hidden" role="alert" style="margin-bottom: 14px;"></div>
+
+      <form id="login-form" class="auth-form" novalidate>
+        <div class="form-group">
+          <label for="login-email" class="form-label">Shop Email</label>
+          <input id="login-email" type="email" class="form-input" placeholder="owner@shopname.in" autocomplete="email" required />
+          <div id="login-email-error" class="field-error"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="login-password" class="form-label">Password</label>
+          <div class="input-with-toggle">
+            <input id="login-password" type="password" class="form-input" placeholder="Enter your password" autocomplete="current-password" required />
+            <button type="button" class="toggle-visibility-btn" data-toggle-password="login-password">Show</button>
+          </div>
+          <div id="login-password-error" class="field-error"></div>
+        </div>
+
+        <button id="login-submit" type="submit" class="btn btn-primary btn-lg btn-block" style="margin-top: 4px;">
+          Sign In to Dashboard
+        </button>
+
+        <button id="fill-demo-btn" type="button" class="btn btn-secondary btn-lg btn-block">
+          Fill Demo Shop Credentials
+        </button>
+      </form>
+
+      <form id="register-form" class="auth-form hidden" novalidate>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="reg-shop-name" class="form-label">Shop Name</label>
+            <input id="reg-shop-name" type="text" class="form-input" placeholder="Apex Tech Care" required />
+            <div id="reg-shop-name-error" class="field-error"></div>
+          </div>
+          <div class="form-group">
+            <label for="reg-owner-name" class="form-label">Owner Name</label>
+            <input id="reg-owner-name" type="text" class="form-input" placeholder="Arjun Mehta" required />
+            <div id="reg-owner-name-error" class="field-error"></div>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="reg-email" class="form-label">Email</label>
+            <input id="reg-email" type="email" class="form-input" placeholder="owner@shop.in" autocomplete="email" required />
+            <div id="reg-email-error" class="field-error"></div>
+          </div>
+          <div class="form-group">
+            <label for="reg-phone" class="form-label">Phone</label>
+            <input id="reg-phone" type="tel" class="form-input" placeholder="+91 98765 43210" autocomplete="tel" required />
+            <div id="reg-phone-error" class="field-error"></div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="reg-category" class="form-label">Category</label>
+          <select id="reg-category" class="form-select" required>
+            <option value="ELECTRONICS">Electronics</option>
+            <option value="BIKE">Bike / Two-wheeler</option>
+            <option value="TAILOR">Tailoring</option>
+            <option value="APPLIANCE">Appliance</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="reg-address" class="form-label">Shop Address</label>
+          <input id="reg-address" type="text" class="form-input" placeholder="Shop 14, Main Market, Bengaluru" required />
+          <div id="reg-address-error" class="field-error"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="reg-password" class="form-label">Password</label>
+          <div class="input-with-toggle">
+            <input id="reg-password" type="password" class="form-input" placeholder="Minimum 6 characters" autocomplete="new-password" minlength="6" required />
+            <button type="button" class="toggle-visibility-btn" data-toggle-password="reg-password">Show</button>
+          </div>
+          <div id="reg-password-error" class="field-error"></div>
+        </div>
+
+        <button id="register-submit" type="submit" class="btn btn-primary btn-lg btn-block" style="margin-top: 4px;">
+          Create Shop Account
+        </button>
+      </form>
+    </section>
+
+    <a href="index.html" class="auth-back-link">&larr; Back to Quick-Track Home</a>
+  </main>
+
+  <script type="module" src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manage Job — FixTrack</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <div class="dashboard-brand">
+        <a href="dashboard.html" class="brand">
+          <span class="brand-mark">FT</span>
+          <span>FixTrack</span>
+        </a>
+        <span class="form-helper">/</span>
+        <span id="header-shop-name" style="font-weight: 600; color: var(--heading);">Shop workspace</span>
+      </div>
+      <div class="nav-actions">
+        <a href="dashboard.html" class="btn btn-secondary btn-sm">&larr; Back to Dashboard</a>
+        <button id="logout-btn" type="button" class="btn-text">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container manage-main">
+    <div id="manage-loading" class="card empty-state">Loading job details...</div>
+
+    <div id="manage-error-page" class="card empty-state hidden">
+      <div style="margin-bottom: 12px;">Job card not found.</div>
+      <a href="dashboard.html" class="btn btn-secondary btn-sm">Back to Dashboard</a>
+    </div>
+
+    <div id="manage-content" class="hidden">
+      <div class="manage-top">
+        <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+          <span id="job-number" class="mono form-helper" style="font-size: 13.5px; font-weight: 600;">FT-0000</span>
+          <h1 id="job-item-title" class="serif" style="font-size: 26px; font-weight: 500; color: var(--heading);">Item Title</h1>
+          <span id="job-status-badge"></span>
+        </div>
+        <a href="dashboard.html" class="btn btn-warm btn-sm">All Jobs</a>
+      </div>
+
+      <div id="manage-error" class="alert-banner alert-error hidden" style="margin-bottom: 16px;"></div>
+
+      <div class="manage-grid">
+        <div class="manage-col">
+          <section class="card panel-box">
+            <div class="panel-head">
+              <h2 class="panel-title">Itemized Quote Builder</h2>
+              <span id="quote-version-text" class="form-helper mono">v1</span>
+            </div>
+
+            <form id="quote-builder-form">
+              <table class="quote-edit-table">
+                <thead>
+                  <tr>
+                    <th>Description</th>
+                    <th>Qty</th>
+                    <th>Price</th>
+                    <th>Line Total</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="quote-items-tbody"></tbody>
+              </table>
+
+              <button id="add-quote-row-btn" type="button" class="btn btn-warm btn-sm">+ Add Line</button>
+
+              <div class="form-group" style="margin-top: 12px;">
+                <input id="quote-note-input" type="text" class="form-input" placeholder="Optional note for customer" />
+              </div>
+
+              <div class="quote-footer-bar">
+                <div>
+                  <span class="form-helper" style="margin-right: 8px;">Total</span>
+                  <span id="quote-builder-total" class="mono" style="font-size: 16px; font-weight: 600; color: var(--heading);">₹0.00</span>
+                </div>
+                <button id="send-quote-btn" type="submit" class="btn btn-primary">Send Quote</button>
+              </div>
+            </form>
+
+            <div id="quote-history-box" class="quote-version-list hidden"></div>
+          </section>
+
+          <section class="card panel-box">
+            <div class="panel-head">
+              <h2 class="panel-title">Live Audit Timeline</h2>
+            </div>
+            <div id="activity-list" class="timeline-list"></div>
+          </section>
+        </div>
+
+        <div class="manage-col">
+          <section class="card panel-box">
+            <div class="panel-head">
+              <h2 class="panel-title">Customer &amp; Issue</h2>
+              <button id="copy-track-link-btn" type="button" class="btn btn-warm btn-sm">Copy Link</button>
+            </div>
+            <div id="customer-name" style="font-size: 15px; font-weight: 600; color: var(--heading);"></div>
+            <div id="customer-phone" class="form-helper" style="margin-top: 2px;"></div>
+            <div id="est-ready-text" class="form-helper" style="margin-top: 6px;"></div>
+            <div id="issue-description" style="font-size: 13.5px; color: var(--text); margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border);"></div>
+          </section>
+
+          <section class="card panel-box">
+            <div class="panel-head">
+              <h2 class="panel-title">Stage Progression</h2>
+            </div>
+            <div class="form-group" style="margin-bottom: 12px;">
+              <input id="status-note-input" type="text" class="form-input" placeholder="Optional transition note" />
+            </div>
+            <div id="stage-list" class="stage-list"></div>
+          </section>
+
+          <section class="card panel-box">
+            <div class="panel-head">
+              <h2 class="panel-title">Pickup &amp; Receipt</h2>
+            </div>
+
+            <div id="pickup-waiting-note" class="form-helper">
+              Customer OTP becomes active once the job moves to Ready.
+            </div>
+
+            <div id="pickup-ready-box" class="hidden" style="display: flex; flex-direction: column; gap: 12px;">
+              <div class="otp-display-sm" title="Customer holds the 4-digit OTP on their tracking link">••••</div>
+              <div class="form-helper">Ask the customer for the 4-digit OTP shown on their tracking link.</div>
+              <form id="otp-deliver-form" style="display: flex; flex-direction: column; gap: 10px;">
+                <input
+                  id="deliver-otp-input"
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="4"
+                  pattern="\d{4}"
+                  class="form-input mono"
+                  placeholder="Enter 4-digit OTP"
+                  required
+                />
+                <button id="deliver-otp-btn" type="submit" class="btn btn-primary btn-block">Verify OTP &amp; Deliver</button>
+              </form>
+            </div>
+
+            <div id="receipt-box" class="hidden" style="margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border);">
+              <button id="download-receipt-btn" type="button" class="btn btn-secondary btn-block">
+                Download PDF Receipt
+              </button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="js/job.js"></script>
+</body>
+</html>

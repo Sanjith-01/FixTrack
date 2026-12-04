@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FixTrack — Live Repair Tracking &amp; Instant Quote Approvals</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">FT</span>
+        <span>FixTrack</span>
+      </a>
+      <nav class="nav-actions">
+        <a href="#quick-track" class="btn btn-secondary btn-sm">Track a Repair</a>
+        <a href="login.html" class="btn btn-primary btn-sm">Shop Login / Register</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1 class="hero-h1">
+            Live Repair Tracking &amp; Instant Quote Approvals for Local Shops
+          </h1>
+          <p class="hero-desc">
+            Replace lost paper job slips and constant status-check calls with a private live tracking link, itemized ₹ quote approvals, and 4-digit OTP pickup verification.
+          </p>
+          <a href="login.html" class="btn btn-primary btn-lg">Open Your Shop Dashboard</a>
+
+          <div id="quick-track" class="card quick-track-card">
+            <label for="quick-track-input" class="quick-track-label">Customer Quick-Track</label>
+            <form id="quick-track-form" class="quick-track-form">
+              <input
+                id="quick-track-input"
+                type="text"
+                class="form-input mono"
+                placeholder="ft-9c48a83f68a01e19"
+                required
+              />
+              <button type="submit" class="btn btn-secondary btn-lg">Track Status &rarr;</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="card preview-card">
+          <div class="preview-top">
+            <div>
+              <div class="mono form-helper" style="font-size: 12px;">FT-1042 &middot; Apex Tech &amp; Mobile Care</div>
+              <div class="preview-title">OnePlus 11 Display &amp; Frame</div>
+            </div>
+            <span class="badge badge-quote">Quote Sent</span>
+          </div>
+
+          <div class="preview-steps">
+            <div class="preview-step">
+              <div class="preview-step-left">
+                <span class="dot-sm dot-blue"></span>
+                <span>Device Received &amp; Logged</span>
+              </div>
+              <span class="mono form-helper" style="font-size: 12px;">10:15 AM</span>
+            </div>
+            <div class="preview-step">
+              <div class="preview-step-left">
+                <span class="dot-sm dot-teal"></span>
+                <span>Diagnostic Inspection Complete</span>
+              </div>
+              <span class="mono form-helper" style="font-size: 12px;">11:40 AM</span>
+            </div>
+            <div class="preview-step">
+              <div class="preview-step-left">
+                <span class="dot-sm dot-amber"></span>
+                <strong style="color: var(--heading);">Itemized Quote v1 Awaiting Approval</strong>
+              </div>
+              <span class="mono form-helper" style="font-size: 12px;">12:05 PM</span>
+            </div>
+          </div>
+
+          <div class="preview-quote-box">
+            <div class="preview-quote-row">
+              <span>OEM AMOLED Assembly</span>
+              <span class="mono">₹1,200.00</span>
+            </div>
+            <div class="preview-quote-row">
+              <span>Calibration &amp; Labour</span>
+              <span class="mono">₹300.00</span>
+            </div>
+            <div class="preview-quote-total">
+              <span>Total Quote</span>
+              <span class="mono">₹1,500.00</span>
+            </div>
+          </div>
+
+          <div style="display: flex; justify-content: flex-end;">
+            <span class="btn btn-primary btn-sm" style="pointer-events: none;">Approve Quote ₹1,500</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-divider">
+      <div class="container">
+        <h2 class="section-heading">How FixTrack Works</h2>
+        <p class="form-helper">Four deterministic steps from counter drop-off to OTP-verified handover.</p>
+
+        <div class="steps-grid">
+          <article class="card step-card">
+            <div class="step-card-top">
+              <div class="step-icon-box">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" /></svg>
+              </div>
+              <span class="mono form-helper" style="font-size: 12px;">Step 1</span>
+            </div>
+            <h3>Drop-Off &amp; Link</h3>
+            <p>Log the item once and share a private 32-char tracking link over WhatsApp or SMS.</p>
+          </article>
+
+          <article class="card step-card">
+            <div class="step-card-top">
+              <div class="step-icon-box">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /></svg>
+              </div>
+              <span class="mono form-helper" style="font-size: 12px;">Step 2</span>
+            </div>
+            <h3>Itemized Quote Approval</h3>
+            <p>Customers review parts and labour in ₹ and approve with one tap before parts are ordered.</p>
+          </article>
+
+          <article class="card step-card">
+            <div class="step-card-top">
+              <div class="step-icon-box">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12" /></svg>
+              </div>
+              <span class="mono form-helper" style="font-size: 12px;">Step 3</span>
+            </div>
+            <h3>Live Stage Updates</h3>
+            <p>Every status change is guarded by the finite state machine and logged in an audit trail.</p>
+          </article>
+
+          <article class="card step-card">
+            <div class="step-card-top">
+              <div class="step-icon-box">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><polyline points="9 12 11 14 15 10" /></svg>
+              </div>
+              <span class="mono form-helper" style="font-size: 12px;">Step 4</span>
+            </div>
+            <h3>OTP Handover &amp; PDF Receipt</h3>
+            <p>Verify pickup with a 4-digit customer OTP and unlock an itemized A4 PDF receipt.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-divider">
+      <div class="container audience-grid">
+        <article class="card audience-card">
+          <h3>For Shop Owners</h3>
+          <ul class="check-list">
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+              <span>Eliminate repetitive &ldquo;is it ready?&rdquo; phone calls during peak bench hours.</span>
+            </li>
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+              <span>Capture timestamped digital quote approval before ordering spare parts.</span>
+            </li>
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+              <span>Prevent wrong-item handovers with bcrypt-hashed 4-digit pickup OTPs.</span>
+            </li>
+          </ul>
+        </article>
+
+        <article class="card audience-card">
+          <h3>For Customers</h3>
+          <ul class="check-list">
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+              <span>Track repair or tailoring progress in real time with zero signup or app install.</span>
+            </li>
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+              <span>Inspect clear line-item costs and approve or reject revised quotes transparently.</span>
+            </li>
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+              <span>Receive a clean, itemized PDF receipt immediately upon pickup.</span>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>FixTrack v1.0 &middot; Live Job-Card &amp; Quote-Approval Platform</div>
+      <a id="demo-shop-link" href="login.html?demo=1" style="font-weight: 600; color: var(--accent);">Try Demo Shop &rarr;</a>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { extractTrackingToken, resolvePageUrl } from './js/config.js';
+
+    const form = document.getElementById('quick-track-form');
+    const input = document.getElementById('quick-track-input');
+    const demoLink = document.getElementById('demo-shop-link');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const token = extractTrackingToken(input.value);
+      if (!token) return;
+      window.location.href = await resolvePageUrl('track', { token });
+    });
+
+    demoLink.addEventListener('click', async (e) => {
+      e.preventDefault();
+      window.location.href = await resolvePageUrl('login', { demo: '1' });
+    });
+  </script>
+</body>
+</html>
