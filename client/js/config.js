@@ -5,7 +5,7 @@ const isLocalhost =
 
 export const API_BASE_URL = isLocalhost
   ? 'http://localhost:5000'
-  : 'https://fixtrack-api.onrender.com';
+  : 'https://fixtrack-fazb.onrender.com';
 
 const isExtensionlessRoute = () => {
   if (window.location.protocol === 'file:') return false;
