@@ -1,0 +1,9 @@
+{
+  "rewrites": [
+    { "source": "/login", "destination": "/login.html" },
+    { "source": "/dashboard", "destination": "/dashboard.html" },
+    { "source": "/job", "destination": "/job.html" },
+    { "source": "/track", "destination": "/track.html" },
+    { "source": "/track/:token", "destination": "/track.html" }
+  ]
+}
